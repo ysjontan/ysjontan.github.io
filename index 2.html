@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonathan Tan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a hiring manager should trust it in one glance
+   IDEA a well-made training kit from healthcare ops: labelled like a medicine box, contents laid out
+   PICTURE his actual deliverables drawn as objects: guide, infographic, job aid, video, dissertation
+   COLOUR white, emerald #00a86b field, pale pink #ffd6e0 block, black ink; night #04140d
+   TYPE Source Serif 4 600 headings + Source Sans 3 text
+   LAYOUT hero cut into rectangles (name block / emerald picture / pink facts); phone stacks name, picture, facts */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0a0a0a,#eef5f1);--mute:light-dark(#4a524e,#a9bdb3);--em:#00a86b;--emd:light-dark(#00754b,#4fd6a0);--pink:light-dark(#ffd6e0,#3a1f28);--pinkink:light-dark(#0a0a0a,#ffd6e0);--line:light-dark(#d9dedb,#1f3a2d);--card:light-dark(#ffffff,#0a1f16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:19px;line-height:1.25;letter-spacing:-.01em}
+p{margin:0}a{color:var(--emd);text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid var(--em);outline-offset:3px;border-radius:4px}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:62ch;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:12px max(5vw,16px);max-width:none}
+.mark{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:8px 0}
+.nav a:hover{color:var(--emd)}
+</style>
+<header class="top"><div class="wrap">
+  <a class="mark" href="#home">Jonathan Tan, Ph.D.</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#work">Work samples</a><a href="#resume">Résumé</a><a href="#experience">Experience</a><a href="#research">Research</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
+<main id="site">
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto auto;border-bottom:1px solid var(--line)}
+.who{padding:clamp(36px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.who h1{font-size:clamp(44px,6.4vw,84px)}
+.face{width:clamp(104px,11vw,148px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:5px solid var(--pink);margin-bottom:-4px}
+.role{font-size:clamp(19px,1.8vw,22px);font-weight:500;max-width:30ch}
+.who p.sum{color:var(--mute);max-width:54ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.pic{grid-row:span 2;background:var(--em);position:relative;min-height:460px;overflow:hidden}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.facts{background:var(--pink);color:var(--pinkink);padding:26px max(5vw,16px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.facts b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(22px,2.4vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.facts span{font-size:14px;line-height:1.35;display:block;margin-top:4px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.pic{grid-row:auto;min-height:340px}}
+@media(max-width:480px){.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero" id="home">
+  <div class="who">
+    <img class="face" src="headshot.jpg" width="640" height="640" alt="Jonathan Tan">
+    <h1>Jonathan Tan</h1>
+    <p class="role">Learning and development leader in learning technology and AI enablement, Ph.D.</p>
+    <p class="sum">For 13+ years I've built the training that teams rely on, from onboarding pathways, eLearning, job aids and video to the learning systems that deliver them. My work spans healthcare, clinical research, corporate operations, higher education and K–12, and my graduate study in AI engineering shapes how I help organizations adopt AI responsibly.</p>
+    <div class="cta">
+      <a class="btn primary" href="#work">See my work</a>
+      <a class="btn" href="#resume">View résumé</a>
+    </div>
+  </div>
+  <div class="pic" aria-hidden="true">
+    <svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#0a7a52"/></pattern>
+        <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef3f0"/></linearGradient>
+      </defs>
+      <rect width="600" height="520" fill="#00a86b"/>
+      <rect width="600" height="520" fill="url(#dots)" opacity=".35"/>
+      <!-- dissertation book -->
+      <g transform="translate(70 70) rotate(-9)">
+        <rect x="10" y="12" width="190" height="250" rx="6" fill="#06543a" opacity=".45"/>
+        <rect width="190" height="250" rx="6" fill="#0d3b2b"/>
+        <rect width="20" height="250" rx="4" fill="#082a1e"/>
+        <rect x="40" y="40" width="120" height="10" rx="3" fill="#ffd6e0"/>
+        <rect x="40" y="60" width="90" height="10" rx="3" fill="#ffd6e0" opacity=".7"/>
+        <rect x="40" y="200" width="70" height="6" rx="3" fill="#8fd9b9"/>
+        <text x="40" y="232" font-family="Source Sans 3,sans-serif" font-weight="800" font-size="14" fill="#8fd9b9">Ph.D. 2024</text>
+      </g>
+      <!-- infographic poster -->
+      <g transform="translate(330 40) rotate(7)">
+        <rect x="12" y="12" width="170" height="270" rx="4" fill="#06543a" opacity=".45"/>
+        <rect width="170" height="270" rx="4" fill="url(#pg)"/>
+        <rect x="16" y="16" width="138" height="34" rx="3" fill="#0a0a0a"/>
+        <circle cx="46" cy="92" r="24" fill="#00a86b"/><path d="M46 92 L46 68 A24 24 0 0 1 68 100 Z" fill="#ffd6e0"/>
+        <rect x="84" y="74" width="70" height="8" rx="3" fill="#c9d3ce"/><rect x="84" y="90" width="54" height="8" rx="3" fill="#c9d3ce"/><rect x="84" y="106" width="62" height="8" rx="3" fill="#c9d3ce"/>
+        <rect x="16" y="140" width="34" height="80" fill="#00a86b"/><rect x="58" y="170" width="34" height="50" fill="#0a0a0a"/><rect x="100" y="155" width="34" height="65" fill="#ffd6e0" stroke="#e7a9b9"/>
+        <rect x="16" y="236" width="138" height="8" rx="3" fill="#c9d3ce"/><rect x="16" y="250" width="96" height="8" rx="3" fill="#c9d3ce"/>
+      </g>
+      <!-- facilitator guide booklet -->
+      <g transform="translate(150 230) rotate(3)">
+        <rect x="12" y="12" width="220" height="160" rx="6" fill="#06543a" opacity=".5"/>
+        <rect width="220" height="160" rx="6" fill="#ffffff"/>
+        <rect width="220" height="38" rx="6" fill="#0a0a0a"/><rect y="30" width="220" height="8" fill="#0a0a0a"/>
+        <text x="16" y="25" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="13" fill="#ffffff">Facilitator guide</text>
+        <rect x="16" y="54" width="40" height="40" rx="4" fill="#ffd6e0"/><rect x="66" y="58" width="130" height="8" rx="3" fill="#c9d3ce"/><rect x="66" y="74" width="100" height="8" rx="3" fill="#c9d3ce"/>
+        <rect x="16" y="108" width="40" height="40" rx="4" fill="#00a86b"/><rect x="66" y="112" width="130" height="8" rx="3" fill="#c9d3ce"/><rect x="66" y="128" width="84" height="8" rx="3" fill="#c9d3ce"/>
+      </g>
+      <!-- job aid card -->
+      <g transform="translate(40 330) rotate(-5)">
+        <rect x="10" y="10" width="150" height="150" rx="10" fill="#06543a" opacity=".5"/>
+        <rect width="150" height="150" rx="10" fill="#ffd6e0"/>
+        <text x="16" y="30" font-family="Source Sans 3,sans-serif" font-weight="800" font-size="14" fill="#0a0a0a">Job aid</text>
+        <g fill="none" stroke="#0a0a0a" stroke-width="2.5">
+          <rect x="16" y="48" width="16" height="16" rx="3"/><rect x="16" y="78" width="16" height="16" rx="3"/><rect x="16" y="108" width="16" height="16" rx="3"/>
+        </g>
+        <path d="M19 56 l4 4 l7 -8 M19 86 l4 4 l7 -8" fill="none" stroke="#00754b" stroke-width="3" stroke-linecap="round"/>
+        <rect x="42" y="52" width="88" height="8" rx="3" fill="#0a0a0a" opacity=".55"/><rect x="42" y="82" width="70" height="8" rx="3" fill="#0a0a0a" opacity=".55"/><rect x="42" y="112" width="80" height="8" rx="3" fill="#0a0a0a" opacity=".55"/>
+      </g>
+      <!-- video player -->
+      <g transform="translate(330 330) rotate(-3)">
+        <rect x="12" y="12" width="230" height="140" rx="10" fill="#06543a" opacity=".5"/>
+        <rect width="230" height="140" rx="10" fill="#0a0a0a"/>
+        <circle cx="115" cy="62" r="28" fill="#ffd6e0"/><path d="M106 48 L130 62 L106 76 Z" fill="#0a0a0a"/>
+        <rect x="16" y="112" width="198" height="6" rx="3" fill="#2a2a2a"/><rect x="16" y="112" width="120" height="6" rx="3" fill="#00a86b"/>
+        <circle cx="136" cy="115" r="7" fill="#ffffff"/>
+        <text x="16" y="134" font-family="Source Sans 3,sans-serif" font-size="11" fill="#9aa6a0">4:12 / 6:57</text>
+      </g>
+    </svg>
+  </div>
+  <div class="facts">
+    <div><b>13+ years</b><span>in learning and development</span></div>
+    <div><b>9 learning systems</b><span>including Workday Learning, Cornerstone, Docebo and MasterControl</span></div>
+    <div><b>5 sectors</b><span>healthcare, clinical research, corporate, higher ed and K–12</span></div>
+  </div>
+</section>
+
+<style>
+.offer{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(24px,4vw,64px)}
+.offer dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 36px;margin:0}
+.offer dt{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:18px;line-height:1.3;padding-top:12px;border-top:2px solid var(--ink)}
+.offer dd{margin:6px 0 0;color:var(--mute)}
+@media(max-width:860px){.offer{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.offer dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap offer">
+  <div><h2>What I bring</h2><p class="lede">Beyond instructional design: the systems, data and partnerships that make training stick.</p></div>
+  <dl>
+    <div><dt>Instructional design and learning strategy</dt><dd>Evidence-based programs grounded in adult learning theory, for corporate and academic audiences.</dd></div>
+    <div><dt>Enterprise curriculum development</dt><dd>Blended learning that combines eLearning, instructor-led training and performance support.</dd></div>
+    <div><dt>LMS leadership</dt><dd>Enterprise LMS administration and optimization, with attention to governance, reporting and learner experience.</dd></div>
+    <div><dt>Learning technology and AI enablement</dt><dd>Modern learning tools and responsible AI adoption for distributed, frontline workforces.</dd></div>
+    <div><dt>Data-informed performance improvement</dt><dd>Analytics and stakeholder feedback to measure effectiveness and close skill gaps.</dd></div>
+    <div><dt>Change management and compliance</dt><dd>Training governance and role-based learning for regulated work, including GxP, ICH-GCP and 21 CFR Part 11.</dd></div>
+    <div><dt>Cross-functional project execution</dt><dd>Leading learning initiatives from concept and SME review through deployment.</dd></div>
+    <div><dt>Global perspective</dt><dd>Multilingual, culturally fluent, and committed to inclusive design.</dd></div>
+  </dl>
+</div></section>
+
+<style>
+#work{background:light-dark(#f3faf6,#071b12);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.kind{font-size:14px;font-weight:700;color:var(--emd)}
+.item ul{margin:0;padding-left:18px;color:var(--mute)}.item li{margin:3px 0}
+.meta{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.meta b{color:var(--ink);font-weight:600}
+.view{font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.note{font-size:14px;color:var(--mute);margin-top:24px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="work"><div class="wrap">
+  <h2>Work samples</h2>
+  <p class="lede">A cross-section of the formats I design, from five-minute microlearning to full facilitator-led programs.</p>
+  <div class="grid">
+    <article class="item">
+      <span class="kind">Video</span>
+      <h3>Foundations of HIPAA</h3>
+      <p>An introduction to HIPAA for customer representatives: privacy of health information, security of electronic records, and administrative simplification with insurance portability.</p>
+      <p class="meta"><b>Tools</b> Adobe Captivate, Audition, Vyond, SnagIt<br><b>Length</b> 6:57</p>
+      <a class="view" href="https://sites.google.com/view/jon-portfolio/portfolio/video">Watch the video</a>
+    </article>
+    <article class="item">
+      <span class="kind">Microlearning video</span>
+      <h3>Instructional Coaching Best Practices</h3>
+      <p>A short online lesson that trains high school teachers on best practices for instructional coaching.</p>
+      <p class="meta"><b>Organization</b> Life Skills High School<br><b>Tools</b> Camtasia, Audacity, SnagIt, Screencast-O-Matic<br><b>Length</b> 2:23</p>
+      <a class="view" href="https://sites.google.com/view/jon-portfolio/portfolio/video">Watch the video</a>
+    </article>
+    <article class="item">
+      <span class="kind">Facilitator guide</span>
+      <h3>Research and Provide Claims Status</h3>
+      <p>An instructor-led session for claims teams on researching a claim and giving its status, written so any facilitator can deliver it.</p>
+      <p class="meta"><b>Organization</b> Medical Mutual<br><b>Format</b> PowerPoint facilitator guide, 2020</p>
+      <a class="view" href="https://sites.google.com/view/jon-portfolio/portfolio/facilitator-guide">View the guide</a>
+    </article>
+    <article class="item">
+      <span class="kind">Infographic series</span>
+      <h3>Six health plan explainers</h3>
+      <ul><li>Appeals: health insurance denials</li><li>EOPS access</li><li>Customer care bots</li><li>CORS: Contact Online Reporting System</li><li>CORS update: benefit selection</li><li>Member Assistance Program</li></ul>
+      <p class="meta"><b>Organization</b> Medical Mutual<br><b>Tool</b> Piktochart<br><b>Process</b> wireframe, SME review, content, proofing, publish</p>
+      <a class="view" href="https://sites.google.com/view/jon-portfolio/portfolio/infographic">View the infographics</a>
+    </article>
+    <article class="item">
+      <span class="kind">Job aid</span>
+      <h3>Accessing and Navigating Claim Systems</h3>
+      <p>A step-by-step reference for accessing and navigating claim systems on the job.</p>
+      <p class="meta"><b>Organization</b> Medical Mutual<br><b>Format</b> Printable PDF, 2019</p>
+      <a class="view" href="https://sites.google.com/view/jon-portfolio/portfolio/job-aid">View the job aid</a>
+    </article>
+    <article class="item">
+      <span class="kind">Training manual</span>
+      <h3>CITI Program: getting started guide</h3>
+      <p>A step-by-step guide that walks new users through registering for CITI Program research compliance training.</p>
+      <p class="meta"><b>Organization</b> Firma Clinical Research<br><b>Format</b> PDF guides</p>
+      <a class="view" href="https://sites.google.com/view/jon-portfolio/portfolio/training-manual">View the guide</a>
+    </article>
+  </div>
+  <p class="note">Samples open on my Google Sites portfolio and are for viewing only.</p>
+</div></section>
+
+<style>
+.exp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(24px,4vw,64px)}
+.jobs{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px 32px;padding:26px 0;border-top:1px solid var(--line)}
+.job:first-child{border-top:2px solid var(--ink)}
+.job .org{font-size:15px;color:var(--mute);margin-top:6px}
+.now{display:inline-block;background:var(--pink);color:var(--pinkink);font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-top:10px}
+.job ul{margin:0;padding-left:18px}.job li{margin:4px 0}
+.when{font-size:15px;font-weight:600;margin-top:4px;white-space:nowrap}
+.job .early{list-style:none;padding-left:0}
+@media(max-width:860px){.exp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="experience"><div class="wrap exp">
+  <div><h2>Experience</h2><p class="lede">13+ years across healthcare, clinical research, corporate operations and education, most recent first.</p><p style="margin-top:18px"><a class="view" href="#resume">Open résumé</a></p></div>
+  <ol class="jobs">
+    <li class="job">
+      <div><h3>Learning Systems and Training Manager</h3><p class="org">LifeMD · telehealth</p><p class="when">May 2026 – present</p></div>
+      <ul>
+        <li>Lead learning systems and training for telehealth operations, supporting clinical and nonclinical teams in customer service, sales and clinical operations.</li>
+        <li>Administer the Rippling LMS and build onboarding, role-based learning pathways, microlearning, job aids and performance support.</li>
+        <li>Produce eLearning in Articulate Rise 360, AI-presenter video in Synthesia, and an EHR walkthrough video series for providers.</li>
+        <li>Partner with operational and clinical leaders to align training with workflows, service standards and changing priorities.</li>
+      </ul>
+    </li>
+    <li class="job">
+      <div><h3>Manager, Learning and Development</h3><p class="org">Denny's Inc.</p><p class="when">Feb 2024 – Feb 2026</p></div>
+      <ul>
+        <li>Designed and managed corporate learning for restaurant operations, workforce capability, brand standards and technology adoption.</li>
+        <li>Developed digital learning for point-of-sale implementation, kitchen skills, off-premise operations, and cleanliness and service initiatives.</li>
+        <li>Deployed training and performance support across a distributed restaurant network through the Docebo LMS.</li>
+      </ul>
+    </li>
+    <li class="job">
+      <div><h3>Learning and Development Manager, LMS and eQMS Administrator</h3><p class="org">Firma Clinical Research</p><p class="when">Dec 2020 – Dec 2023</p></div>
+      <ul>
+        <li>Managed learning programs and MasterControl LMS and eQMS administration in a regulated clinical research environment.</li>
+        <li>Supported training governance, compliance documentation and role-based learning aligned with GxP, ICH-GCP and 21 CFR Part 11.</li>
+      </ul>
+    </li>
+    <li class="job">
+      <div><h3>Instructional Designer II</h3><p class="org">Medical Mutual</p><p class="when">Feb 2019 – Nov 2020</p></div>
+      <ul>
+        <li>Designed instructor-led and digital learning for health insurance operations with subject matter experts, including the facilitator guide, job aid and infographics in my work samples.</li>
+      </ul>
+    </li>
+    <li class="job">
+      <div><h3>Manager, Instructional Design and Technology; LMS Administrator</h3><p class="org">Life Skills High School District</p><p class="when">Feb 2016 – Jan 2019</p></div>
+      <ul>
+        <li>Managed instructional technology, digital curriculum, LMS administration and faculty development for online and blended learning.</li>
+        <li>Facilitated workshops on online teaching, educational technology and instructional practice.</li>
+      </ul>
+    </li>
+    <li class="job">
+      <div><h3>Earlier roles in higher education</h3><p class="when">2011 – 2016</p></div>
+      <ul class="early">
+        <li><b>eLearning Faculty Development Specialist</b>, Notre Dame College, 2014–2016</li>
+        <li><b>Instructional Designer</b>, University of Nevada, Reno, 2013</li>
+        <li><b>Graduate Research and Teaching Assistant</b>, University of Nevada, Las Vegas, 2011–2012</li>
+      </ul>
+    </li>
+    <li class="job">
+      <div><h3>Additional experience</h3></div>
+      <ul class="early">
+        <li><b>Independent Consultant</b>, EdTech and AI adoption enablement</li>
+        <li><b>Instructional design internships</b>, AT&amp;T University (2012) and McDonald's Corporation (2011)</li>
+        <li><b>International Management Trainee</b>, JW Marriott Kuala Lumpur</li>
+      </ul>
+    </li>
+  </ol>
+</div></section>
+
+<style>
+#research{background:#0a0a0a;color:#eef5f1}
+:root[data-theme=dark] #research{background:#000}
+#research .lede{color:#b8c7bf}
+.pubs{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:36px}
+.diss{background:var(--em);color:#04140d;border-radius:12px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:14px}
+.diss h3{font-size:clamp(21px,2.2vw,26px)}
+.diss a{color:#04140d;font-weight:700}
+.papers{list-style:none;margin:0;padding:0}
+.papers li{padding:18px 0;border-top:1px solid #2a3a32}
+.papers li:first-child{border-top:2px solid #eef5f1}
+.papers h3{color:#eef5f1}
+.papers p{color:#b8c7bf;font-size:15px;margin-top:6px}
+@media(max-width:860px){.pubs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="research"><div class="wrap">
+  <h2>Research and publications</h2>
+  <p class="lede">My research looks at how people learn and connect through technology.</p>
+  <div class="pubs">
+    <article class="diss">
+      <p style="font-weight:700;font-size:14px">Doctoral dissertation, Kent State University, 2024</p>
+      <h3>An explanatory sequential mixed-methods study to understand undergraduate students' everyday texting experiences as they relate to social connectedness</h3>
+      <p>A survey followed by interviews. Texting frequency predicted social connectedness, while demographic factors did not. Students valued texting for keeping informal ties, but saw it as weaker than face-to-face contact for deeper relationships. The study argues that education should balance digital and in-person interaction.</p>
+      <a href="http://rave.ohiolink.edu/etdc/view?acc_num=kent1729510304321413">Read on OhioLINK</a>
+    </article>
+    <ul class="papers">
+      <li><h3>The exploration of game player's experience</h3><p>EdMedia + Innovate Learning, 2020</p></li>
+      <li><h3>Locus of control: online instruction using a web conferencing tool</h3><p>EdMedia + Innovate Learning, 2017</p></li>
+      <li><h3>Unconstrained learning environments</h3><p>EdMedia + Innovate Learning, 2012</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
+.col h3{padding-top:12px;border-top:2px solid var(--ink);margin-bottom:14px}
+.col ul{list-style:none;margin:0;padding:0}
+.col li{padding:8px 0;border-bottom:1px solid var(--line)}
+.col li small{display:block;color:var(--mute);font-size:14px}
+.lab{font-size:14px;color:var(--mute);margin:18px 0 8px}.col h3+.lab{margin-top:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
+.intro{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(24px,4vw,64px);margin-bottom:12px}
+.intro p{font-size:18px;max-width:62ch}
+@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.intro{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about"><div class="wrap about">
+  <div class="intro">
+    <h2>About me</h2>
+    <p>I'm a learning and development leader based in Greer, South Carolina, focused on instructional design, learning operations and learning management systems. I work in a structured, detail-oriented way and do my best work alongside subject matter experts and cross-functional teams. Away from work I cook, stay active, travel and spend time with animals.</p>
+  </div>
+  <div class="col">
+    <h3>Education</h3>
+    <ul>
+      <li>M.S., Artificial Intelligence Engineering<small>Quantic School of Business and Technology, in progress</small></li>
+      <li>Ph.D., Curriculum and Instruction, Educational Technology<small>Kent State University, 2024</small></li>
+      <li>M.Ed., Curriculum and Instruction, Instructional Technology<small>University of Nevada, Las Vegas, 2012</small></li>
+      <li>B.S., Business Management<small>Brigham Young University–Hawaii, 2010</small></li>
+    </ul>
+  </div>
+  <div class="col">
+    <h3>Tools and methods</h3>
+    <p class="lab">Learning systems</p>
+    <div class="tags"><span>Workday Learning</span><span>Cornerstone</span><span>Docebo</span><span>MasterControl</span><span>Rippling LMS</span><span>Canvas</span><span>Blackboard</span><span>Brightspace</span><span>Moodle</span></div>
+    <p class="lab">Authoring and delivery</p>
+    <div class="tags"><span>Articulate Rise and Storyline</span><span>Camtasia</span><span>Vyond</span><span>Adobe Creative Cloud</span><span>Captivate</span><span>Synthesia</span><span>Canva</span><span>SCORM</span><span>xAPI</span></div>
+    <p class="lab">Analytics and methods</p>
+    <div class="tags"><span>Power BI</span><span>SPSS</span><span>Qualtrics</span><span>MAXQDA</span><span>Excel</span><span>SharePoint</span><span>Jira</span><span>ADDIE</span><span>SAM</span><span>Agile</span><span>Mixed-methods research</span></div>
+  </div>
+  <div class="col">
+    <h3>Languages</h3>
+    <ul>
+      <li>English<small>Fluent</small></li><li>Malay<small>Fluent</small></li><li>Mandarin<small>Fluent</small></li><li>Cantonese<small>Advanced</small></li><li>Indonesian<small>Advanced</small></li><li>Hokkien</li><li>Tagalog<small>Conversational</small></li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.recs{background:var(--pink);color:var(--pinkink)}
+.recs .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.recs p{max-width:60ch;margin-top:10px}
+.recs .btn{border-color:var(--pinkink);color:var(--pinkink)}
+</style>
+<section class="band recs"><div class="wrap">
+  <div><h2>Recommendations</h2><p>Read a letter of recommendation from my leadership at Denny's, along with recommendations from colleagues on LinkedIn.</p></div>
+  <a class="btn" href="https://sites.google.com/view/jon-portfolio/recommendation">Read recommendations</a>
+</div></section>
+
+<style>
+#contact{background:var(--em);color:#04140d}
+#contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
+#contact h2{font-size:clamp(36px,5vw,60px)}
+#contact p{margin-top:14px;max-width:46ch;font-size:18px}
+.links{display:grid;gap:12px}
+.links a,.copy{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 20px;border-radius:12px;background:#04140d;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;border:0;font-family:inherit;cursor:pointer;overflow-wrap:anywhere;text-align:left}
+.links a span,.copy span{font-weight:400;color:#a9bdb3;font-size:14px;flex:none}
+.links a:hover,.copy:hover{background:#0d3b2b}
+@media(max-width:760px){#contact .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+</style>
+<section class="band" id="contact"><div class="wrap">
+  <div>
+    <h2>Let's talk</h2>
+    <p>I'm open to instructional design, learning systems and L&amp;D leadership roles. I'm happy to answer questions or walk you through any of this work.</p>
+  </div>
+  <div class="links">
+    <button class="copy" id="copyEmail" type="button">ys.jon.tan@gmail.com <span id="copyState">Copy email</span></button>
+    <a href="mailto:ys.jon.tan@gmail.com">Email me <span>Opens your mail app</span></a>
+    <a href="https://www.linkedin.com/in/jonatan-tan">LinkedIn <span>in/jonatan-tan</span></a>
+  </div>
+</div></section>
+</main>
+
+<style>
+#resume{background:light-dark(#f3faf6,#071b12);padding:clamp(24px,4vw,56px) max(4vw,12px)}
+#resume[hidden]{display:none}
+.rbar{max-width:880px;margin:0 auto 16px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.rbar a{font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.rbar span{font-size:14px;color:var(--mute)}
+.sheet{max-width:880px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(24px,5vw,56px)}
+.sheet header{border-bottom:3px solid var(--em);padding-bottom:18px}
+.sheet h1{font-size:clamp(32px,4.4vw,44px)}
+.sheet .tag{font-weight:600;margin-top:8px}
+.sheet .loc{color:var(--mute);font-size:15px;margin-top:6px}
+.sheet h2{font-family:"Source Sans 3",system-ui,sans-serif;font-size:15px;font-weight:700;letter-spacing:0;color:var(--emd);margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.sheet p,.sheet li{font-size:16px}
+.sheet .r{margin-top:18px}
+.rh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline}
+.rh b{font-size:17px}.rh i{font-style:normal;color:var(--mute);font-size:15px;white-space:nowrap}
+.rh+div{color:var(--mute);font-size:15px}
+.sheet ul{margin:6px 0 0;padding-left:18px}.sheet li{margin:3px 0}
+.comp{display:flex;flex-wrap:wrap;gap:8px}.comp span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
+.edu small{display:block;color:var(--mute);font-size:14px}
+@media(max-width:600px){.edu{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="resume" hidden aria-label="Résumé">
+  <div class="rbar"><a href="#home">Back to portfolio</a><span>Résumé updated December 2026</span></div>
+  <article class="sheet">
+    <header>
+      <h1>Jonathan Tan, Ph.D.</h1>
+      <p class="tag">Learning and Development · Learning Technology · AI Enablement</p>
+      <p class="loc">Greer, South Carolina, USA · ys.jon.tan@gmail.com · <a href="https://www.linkedin.com/in/jonatan-tan">LinkedIn</a></p>
+    </header>
+
+    <h2>Professional summary</h2>
+    <p>Learning and development leader with 13+ years of experience across healthcare, clinical research, corporate operations, higher education and K–12 education. Combines strategic learning leadership with hands-on expertise in instructional design, enterprise learning systems, digital transformation and workforce development. Doctoral training in educational technology and ongoing graduate study in AI engineering inform an evidence-based approach to learning innovation, responsible AI adoption and performance improvement.</p>
+
+    <h2>Core competencies</h2>
+    <div class="comp"><span>Learning strategy and leadership</span><span>Instructional design and curriculum development</span><span>LMS administration and governance</span><span>AI adoption and enablement</span><span>Digital learning and blended training</span><span>Performance consulting</span><span>Change management</span><span>Compliance training</span><span>Project management</span><span>Learning analytics</span><span>Stakeholder engagement</span></div>
+
+    <h2>Professional experience</h2>
+    <div class="r"><div class="rh"><b>Learning Systems and Training Manager</b><i>May 2026 – present</i></div><div>LifeMD</div>
+      <ul><li>Lead learning systems and training initiatives for telehealth operations, supporting clinical and nonclinical teams across customer service, sales and clinical operations.</li><li>Administer Rippling LMS and develop scalable onboarding, role-based learning pathways, microlearning, job aids and performance support resources.</li><li>Partner with operational and clinical stakeholders to align training with workflows, service standards and evolving business priorities.</li></ul></div>
+    <div class="r"><div class="rh"><b>Manager, Learning and Development</b><i>Feb 2024 – Feb 2026</i></div><div>Denny's Inc.</div>
+      <ul><li>Designed and managed corporate learning initiatives supporting restaurant operations, workforce capability, brand standards and technology adoption.</li><li>Developed digital learning for point-of-sale implementation, kitchen skills, off-premise operations, and cleanliness and service initiatives.</li><li>Collaborated with cross-functional partners to deploy scalable training and performance support across a distributed restaurant network.</li></ul></div>
+    <div class="r"><div class="rh"><b>Learning and Development Manager / LMS and eQMS Administrator</b><i>Dec 2020 – Dec 2023</i></div><div>Firma Clinical Research</div>
+      <ul><li>Managed learning programs and MasterControl LMS/eQMS administration in a regulated clinical research environment.</li><li>Supported training governance, compliance documentation and role-based learning aligned with GxP, ICH-GCP and 21 CFR Part 11 requirements.</li></ul></div>
+    <div class="r"><div class="rh"><b>Instructional Designer II</b><i>Feb 2019 – Nov 2020</i></div><div>Medical Mutual</div>
+      <ul><li>Designed instructor-led and digital learning solutions for health insurance operations, collaborating with subject matter experts to address business and performance needs.</li></ul></div>
+    <div class="r"><div class="rh"><b>Manager, Instructional Design and Technology / LMS Administrator</b><i>Feb 2016 – Jan 2019</i></div><div>Life Skills High School District</div>
+      <ul><li>Managed instructional technology, digital curriculum development, LMS administration and faculty professional development for online and blended learning.</li><li>Facilitated workshops on effective online teaching, educational technology and instructional practices.</li></ul></div>
+    <div class="r"><div class="rh"><b>eLearning Faculty Development Specialist</b><i>Aug 2014 – Feb 2016</i></div><div>Notre Dame College</div>
+      <ul><li>Partnered with faculty to design and enhance online courses, integrate educational technologies and strengthen instructional quality through training and consultation.</li></ul></div>
+    <div class="r"><div class="rh"><b>Instructional Designer</b><i>Jan – Dec 2013</i></div><div>University of Nevada, Reno</div>
+      <ul><li>Supported faculty in online course design, multimedia development, learning technology integration and evidence-based instructional practices.</li></ul></div>
+    <div class="r"><div class="rh"><b>Graduate Research and Teaching Assistant</b><i>Aug 2011 – Dec 2012</i></div><div>University of Nevada, Las Vegas</div>
+      <ul><li>Supported academic research, teaching and instructional technology initiatives while completing graduate studies.</li></ul></div>
+
+    <h2>Additional experience</h2>
+    <ul><li>Independent Consultant, EdTech and AI Adoption Enablement</li><li>Instructional Design Internships, AT&amp;T University (2012) and McDonald's Corporation (2011)</li><li>International Management Trainee, JW Marriott Kuala Lumpur</li></ul>
+
+    <h2>Education</h2>
+    <div class="edu">
+      <div><b>M.S., Artificial Intelligence Engineering</b><small>Quantic School of Business and Technology · in progress</small></div>
+      <div><b>Ph.D., Curriculum and Instruction, Educational Technology</b><small>Kent State University · 2024</small></div>
+      <div><b>M.Ed., Curriculum and Instruction, Instructional Technology</b><small>University of Nevada, Las Vegas · 2012</small></div>
+      <div><b>B.S., Business Management</b><small>Brigham Young University–Hawaii · 2010</small></div>
+    </div>
+
+    <h2>Technology and methods</h2>
+    <p><b>Learning systems:</b> Workday Learning, Cornerstone, Docebo, MasterControl, Rippling LMS, Canvas, Blackboard, Brightspace, Moodle</p>
+    <p style="margin-top:8px"><b>Authoring and delivery:</b> Articulate 360 (Rise, Storyline), Camtasia, Vyond, Adobe Creative Cloud, Captivate, Canva, SCORM, xAPI</p>
+    <p style="margin-top:8px"><b>Analytics and collaboration:</b> SPSS, Qualtrics, MAXQDA, Power BI, Excel, SharePoint, Jira; ADDIE, SAM, Agile, adult learning, mixed-methods research</p>
+
+    <h2>Languages</h2>
+    <p>English, Malay and Mandarin (fluent); Cantonese and Indonesian (advanced)</p>
+  </article>
+</section>
+
+<footer>© 2026 Jonathan Tan, Ph.D. · Greer, South Carolina</footer>
+
+<script>
+{
+  const b=document.getElementById('copyEmail'),s=document.getElementById('copyState');
+  b.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText('ys.jon.tan@gmail.com');s.textContent='Copied';}
+    catch(e){s.textContent='Select and copy';}
+    setTimeout(()=>{s.textContent='Copy email'},2500);
+  });
+}
+</script>
+<script>
+{
+  const site=document.getElementById('site'),cv=document.getElementById('resume');
+  const route=()=>{
+    const r=location.hash==='#resume';
+    site.hidden=r;cv.hidden=!r;
+    if(r){window.scrollTo(0,0);return}
+    const t=location.hash&&document.getElementById(location.hash.slice(1));
+    if(t)t.scrollIntoView();else window.scrollTo(0,0);
+  };
+  window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
